@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COUPLUS - 쿠팡 셀러를 위한 올인원 비즈니스 솔루션</title>
+    <meta name="description" content="AI 상품등록, SCM 관리, 키워드 분석까지. 쿠팡 판매의 모든 것을 자동화하는 프리미엄 솔루션">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #1a1a2e;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-gradient);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .demo-video {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin: 2rem 0;
+        }
+
+        .demo-video iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .feature-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .feature-stat {
+            text-align: center;
+        }
+
+        .feature-stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-gradient);
+        }
+
+        .feature-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            padding: 100px 0;
+            background: var(--dark-bg);
+            color: white;
+        }
+
+        .dashboard-image {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            height: auto;
+        }
+
+        .dashboard-preview-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-header-preview {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .dashboard-header-preview h6 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .dashboard-metrics-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card-preview {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+
+        .metric-card-preview .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card-preview .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .chart-preview {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .chart-bars-preview {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            height: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .bar-preview {
+            width: 15%;
+            background: linear-gradient(to top, #00d4ff, #4facfe);
+            border-radius: 3px 3px 0 0;
+            min-height: 20px;
+        }
+
+        .chart-label-preview {
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* AI Features Section */
+        .ai-feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .ai-feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ai-feature-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+
+        .ai-feature-header h4 {
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .ai-feature-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .ai-feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ai-feature-list li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .ai-feature-list i {
+            margin-right: 0.5rem;
+        }
+
+        /* Analytics Section */
+        .analytics-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .analytics-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .analytics-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .analytics-card h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .analytics-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .analytics-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+        }
+
+        .analytics-stats .stat {
+            text-align: center;
+        }
+
+        .analytics-stats .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .analytics-stats .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Extension Features */
+        .extension-features {
+            margin-top: 2rem;
+        }
+
+        .extension-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .extension-feature:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon-small {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content-small h6 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .feature-content-small p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Browser Mockup */
+        .extension-preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .browser-mockup {
+            background: #f5f5f5;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .browser-header {
+            background: #e0e0e0;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .browser-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-right: 1rem;
+        }
+
+        .browser-buttons span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .btn-close { background: #ff5f57; }
+        .btn-minimize { background: #ffbd2e; }
+        .btn-maximize { background: #28ca42; }
+
+        .browser-url {
+            background: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #666;
+            flex: 1;
+        }
+
+        .browser-content {
+            background: white;
+            padding: 1.5rem;
+        }
+
+        .extension-popup {
+            text-align: center;
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .popup-header h6 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .status-online {
+            color: #28a745;
+            font-size: 1.2rem;
+        }
+
+        .popup-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 1rem 0;
+        }
+
+        .popup-stat {
+            text-align: center;
+        }
+
+        .popup-stat .stat-value {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .popup-stat .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .popup-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .popup-btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .popup-btn.primary {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .popup-btn.secondary {
+            background: #f8f9fa;
+            color: var(--text-primary);
+            border: 1px solid #dee2e6;
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Feature Detail Cards */
+        .feature-detail-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .feature-detail-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-detail-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+
+        .feature-detail-header h4 {
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .feature-detail-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .feature-detail-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-detail-list li {
+            padding: 0.7rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .feature-detail-list i {
+            margin-right: 0.7rem;
+        }
+
+        /* Feature Showcase Styles */
+        .feature-showcase {
+            padding: 2rem 0;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .feature-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .feature-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .highlight-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-content h6 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .highlight-content p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Feature Visual Styles */
+        .feature-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .visual-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .visual-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .visual-header h6 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .status-live {
+            background: #28a745;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .keyword-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .keyword {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .competition {
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .competition.high { background: #dc3545; color: white; }
+        .competition.medium { background: #ffc107; color: #212529; }
+        .competition.low { background: #28a745; color: white; }
+
+        .cpc {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Ranking Chart Styles */
+        .ranking-chart {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .chart-header h6 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .chart-period {
+            background: #f8f9fa;
+            padding: 0.3rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .chart-content {
+            position: relative;
+            height: 200px;
+            margin-bottom: 1rem;
+        }
+
+        .ranking-line {
+            position: relative;
+            height: 100%;
+            background: linear-gradient(to right, #f8f9fa 0%, #f8f9fa 100%);
+            border-radius: 5px;
+        }
+
+        .rank-point {
+            position: absolute;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Growth Feature Cards */
+        .growth-feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .growth-feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .growth-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .growth-feature-card h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .growth-feature-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .growth-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .growth-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Delivery Feature Cards */
+        .delivery-feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .delivery-feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .delivery-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .delivery-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+
+        .delivery-header h5 {
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .delivery-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .delivery-stats {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .delivery-stats .stat-item {
+            text-align: center;
+        }
+
+        .delivery-stats .stat-number {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .delivery-stats .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* AI Editor Styles */
+        .ai-editor-showcase {
+            padding: 2rem 0;
+        }
+
+        .ai-editor-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .editor-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .editor-feature:hover {
+            background: #e9ecef;
+            transform: translateX(10px);
+        }
+
+        .editor-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .editor-content h6 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .editor-content p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .ai-editor-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .demo-header h6 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .demo-status {
+            background: #ffc107;
+            color: #212529;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .before-after {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .image-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .image-placeholder.before {
+            background: #dc3545;
+            color: white;
+        }
+
+        .image-placeholder.after {
+            background: #28a745;
+            color: white;
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .command-input {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .command-text {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #f0f0f0;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-avatar {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+        }
+
+        .testimonial-info h6 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .testimonial-info span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-rating {
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-content p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .stat-highlight {
+            background: var(--success-gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stat-period {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Technical Specifications */
+        .tech-spec-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .tech-spec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .tech-spec-card h5 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .tech-spec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tech-spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-spec-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .tech-label {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .tech-value {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table table {
+            margin: 0;
+            border: none;
+        }
+
+        .comparison-table th {
+            background: #f8f9fa;
+            border: none;
+            padding: 1.5rem 1rem;
+            font-weight: 700;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .comparison-table td {
+            padding: 1.2rem 1rem;
+            border: none;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .highlight-column {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            position: relative;
+        }
+
+        .company-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .company-header .badge {
+            font-size: 0.7rem;
+        }
+
+        .check-icon {
+            color: #28a745;
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+
+        .cross-icon {
+            color: #dc3545;
+            font-size: 1.2rem;
+        }
+
+        .partial-icon {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+
+        .feature-detail {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        .price-row {
+            background: #f8f9fa;
+        }
+
+        .price-highlight {
+            background: var(--success-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Statistics Section */
+        .stats-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stats-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stats-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-growth {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .live-activity {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .activity-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .activity-time {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .activity-text {
+            color: white;
+            font-weight: 500;
+            margin-left: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* FAQ Section */
+        .accordion-item {
+            border: none;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-button {
+            background: white;
+            border: none;
+            padding: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            box-shadow: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border: none;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Responsive Design Updates */
+        @media (max-width: 768px) {
+            .ai-feature-card,
+            .analytics-card,
+            .testimonial-card,
+            .tech-spec-card {
+                margin-bottom: 2rem;
+            }
+
+            .extension-feature {
+                transform: none;
+            }
+
+            .extension-feature:hover {
+                transform: none;
+            }
+
+            .browser-mockup {
+                max-width: 100%;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+
+            .stats-number {
+                font-size: 2rem;
+            }
+
+            .activity-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .activity-text {
+                margin-left: 0;
+            }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--primary-gradient);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            color: var(--primary-gradient);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 0 20px 0;
+        }
+
+        .business-info h6 {
+            color: #ecf0f1;
+            font-weight: 600;
+            border-bottom: 1px solid #34495e;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            font-size: 0.9rem;
+        }
+
+        .info-label {
+            min-width: 140px;
+            color: #bdc3c7;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #ecf0f1;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-divider {
+            border-color: #34495e;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .copyright {
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #3498db !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .stats-row {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in-up.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">COUPLUS</a>
+            <div class="ms-auto">
+                <a href="https://www.couplus.co.kr" class="btn-primary-custom">
+                    <i class="fas fa-rocket me-2"></i>쿠플러스 시작하기
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <div class="hero-badge">PREMIUM INTELLIGENCE</div>
+                <h1 class="hero-title">COUPLUS</h1>
+                <p class="hero-subtitle">쿠팡 셀러를 위한 올인원 비즈니스 솔루션</p>
+                <p class="hero-description">
+                    로켓배송부터 로켓그로스까지, 쿠팡 판매의 모든 것을 한 곳에서<br>
+                    <strong>AI 상품등록</strong>과 <strong>스마트 분석</strong>으로 매출 극대화
+                </p>
+                
+                <div class="stats-row">
+                    <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">등록된 상품</div>
+                    </div>
+                    <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stat-number">1,200+</div>
+                        <div class="stat-label">활성 셀러</div>
+                    </div>
+                    <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">자동화 서비스</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 class="mb-4" data-aos="fade-up">실제 작동 영상</h2>
+                    <p class="lead mb-5" data-aos="fade-up" data-aos-delay="100">
+                        1688 상품이 어떻게 쿠팡에 자동 등록되는지 직접 확인해보세요
+                    </p>
+                    <div class="demo-video" data-aos="fade-up" data-aos-delay="200">
+                        <iframe
+                            src="https://www.youtube.com/embed/WPaMfoUUS-4?autoplay=0&loop=1&playlist=WPaMfoUUS-4&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="mb-4" data-aos="fade-up">핵심 기능</h2>
+                    <p class="lead" data-aos="fade-up" data-aos-delay="100">
+                        쿠팡 판매의 모든 과정을 자동화하는 프리미엄 솔루션
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4 class="feature-title">AI 상품등록</h4>
+                        <p class="feature-description">
+                            1688 링크만 입력하면 Gemini AI가 상품을 분석하고 최적화하여
+                            쿠팡에 자동 등록합니다. 단순한 복사가 아닌 진짜 AI 최적화입니다.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">95.2%</div>
+                                <div class="feature-stat-label">등록 성공률</div>
+                            </div>
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">4분</div>
+                                <div class="feature-stat-label">평균 처리시간</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="feature-title">SCM 관리</h4>
+                        <p class="feature-description">
+                            AI 기반 수요 예측으로 최적의 구매 시점과 수량을 추천합니다.
+                            과재고 방지와 품절 최소화로 수익성을 극대화하세요.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">89.4%</div>
+                                <div class="feature-stat-label">예측 정확도</div>
+                            </div>
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">+15%</div>
+                                <div class="feature-stat-label">수익 개선</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4 class="feature-title">키워드 분석</h4>
+                        <p class="feature-description">
+                            10만+ 키워드를 실시간으로 추적하고 경쟁상품의 랭킹 변동을
+                            모니터링하여 데이터 기반 마케팅 전략을 수립하세요.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">100K+</div>
+                                <div class="feature-stat-label">추적 키워드</div>
+                            </div>
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">98.7%</div>
+                                <div class="feature-stat-label">분석 정확도</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h4 class="feature-title">로켓배송 통합관리</h4>
+                        <p class="feature-description">
+                            상품등록부터 재고관리, 발주까지 로켓배송의 전체 라이프사이클을
+                            하나의 플랫폼에서 통합 관리합니다.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">50K+</div>
+                                <div class="feature-stat-label">관리 상품</div>
+                            </div>
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">24/7</div>
+                                <div class="feature-stat-label">자동화</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4 class="feature-title">로켓그로스 SCM</h4>
+                        <p class="feature-description">
+                            로켓그로스 전용 공급망 관리 시스템으로 상품DB 수집부터
+                            수익 분석까지 완벽한 비즈니스 인텔리전스를 제공합니다.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">1,247</div>
+                                <div class="feature-stat-label">관리 상품</div>
+                            </div>
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">실시간</div>
+                                <div class="feature-stat-label">수익 분석</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h4 class="feature-title">쿠패스 구매대행</h4>
+                        <p class="feature-description">
+                            1688 구매부터 쿠팡 입고까지 완전 자동화된 구매대행 서비스로
+                            평균 17일 만에 상품을 입고시킵니다.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">17일</div>
+                                <div class="feature-stat-label">평균 입고</div>
+                            </div>
+                            <div class="feature-stat">
+                                <div class="feature-stat-number">전문</div>
+                                <div class="feature-stat-label">QC 시스템</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keyword Analysis Feature -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="feature-showcase">
+                        <div class="feature-badge">🔍 KEYWORD ANALYSIS</div>
+                        <h2 class="feature-title">키워드 분석</h2>
+                        <p class="feature-subtitle">쿠팡과 네이버 데이터를 실시간으로 분석하여 최적의 키워드를 찾아드립니다</p>
+
+                        <div class="feature-highlights">
+                            <div class="highlight-item">
+                                <div class="highlight-icon">🎯</div>
+                                <div class="highlight-content">
+                                    <h6>연관/자동완성 키워드 수집</h6>
+                                    <p>쿠팡과 네이버의 연관 키워드를 자동으로 수집</p>
+                                </div>
+                            </div>
+
+                            <div class="highlight-item">
+                                <div class="highlight-icon">📊</div>
+                                <div class="highlight-content">
+                                    <h6>윙상품비율, 광고비율 분석</h6>
+                                    <p>경쟁 상황을 정확히 파악할 수 있는 핵심 지표</p>
+                                </div>
+                            </div>
+
+                            <div class="highlight-item">
+                                <div class="highlight-icon">💰</div>
+                                <div class="highlight-content">
+                                    <h6>CPC 단가 및 경쟁도 분석</h6>
+                                    <p>광고 효율성을 높이는 데이터 기반 인사이트</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="feature-visual">
+                        <div class="visual-card">
+                            <div class="visual-header">
+                                <h6>키워드 분석 결과</h6>
+                                <span class="status-live">LIVE</span>
+                            </div>
+                            <div class="visual-content">
+                                <div class="keyword-item">
+                                    <span class="keyword">무선 이어폰</span>
+                                    <span class="competition high">경쟁도: 높음</span>
+                                    <span class="cpc">CPC: ₩850</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <span class="keyword">블루투스 이어폰</span>
+                                    <span class="competition medium">경쟁도: 보통</span>
+                                    <span class="cpc">CPC: ₩620</span>
+                                </div>
+                                <div class="keyword-item">
+                                    <span class="keyword">노이즈캔슬링 이어폰</span>
+                                    <span class="competition low">경쟁도: 낮음</span>
+                                    <span class="cpc">CPC: ₩420</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ranking Tracking Feature -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 order-lg-2" data-aos="fade-left">
+                    <div class="feature-showcase">
+                        <div class="feature-badge">📊 RANKING TRACKER</div>
+                        <h2 class="feature-title">세상에서 가장 정확한 쿠팡 상품 랭킹 추적</h2>
+                        <p class="feature-subtitle">매일 자동으로 상품 랭킹을 추적하고 변화를 모니터링합니다</p>
+
+                        <div class="feature-highlights">
+                            <div class="highlight-item">
+                                <div class="highlight-icon">⏰</div>
+                                <div class="highlight-content">
+                                    <h6>일일 자동 랭킹 수집 (00시 시작)</h6>
+                                    <p>매일 정해진 시간에 자동으로 랭킹 데이터 수집</p>
+                                </div>
+                            </div>
+
+                            <div class="highlight-item">
+                                <div class="highlight-icon">📈</div>
+                                <div class="highlight-content">
+                                    <h6>키워드별 순위 변화 추적</h6>
+                                    <p>각 키워드별로 상품 순위 변화를 상세 추적</p>
+                                </div>
+                            </div>
+
+                            <div class="highlight-item">
+                                <div class="highlight-icon">📅</div>
+                                <div class="highlight-content">
+                                    <h6>60일 히스토리 관리</h6>
+                                    <p>2개월간의 랭킹 변화 데이터를 체계적으로 관리</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-lg-1" data-aos="fade-right">
+                    <div class="feature-visual">
+                        <div class="ranking-chart">
+                            <div class="chart-header">
+                                <h6>랭킹 변화 추이</h6>
+                                <span class="chart-period">최근 7일</span>
+                            </div>
+                            <div class="chart-content">
+                                <div class="ranking-line">
+                                    <div class="rank-point" style="left: 10%; top: 80%;">1위</div>
+                                    <div class="rank-point" style="left: 25%; top: 60%;">3위</div>
+                                    <div class="rank-point" style="left: 40%; top: 40%;">2위</div>
+                                    <div class="rank-point" style="left: 55%; top: 20%;">1위</div>
+                                    <div class="rank-point" style="left: 70%; top: 30%;">2위</div>
+                                    <div class="rank-point" style="left: 85%; top: 10%;">1위</div>
+                                </div>
+                                <div class="chart-labels">
+                                    <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced AI Features -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="mb-4" data-aos="fade-up">🤖 차세대 AI 기술</h2>
+                    <p class="lead" data-aos="fade-up" data-aos-delay="100">
+                        Gemini 2.0 Flash 기반의 최첨단 AI 기술로 쿠팡 판매를 혁신합니다
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="ai-feature-card">
+                        <div class="ai-feature-header">
+                            <div class="ai-icon">🧠</div>
+                            <h4>AI 이미지 분석 & 번역</h4>
+                        </div>
+                        <div class="ai-feature-content">
+                            <p>중국어 이미지를 자동으로 분석하고 한국어로 번역하여 자연스러운 상품 설명을 생성합니다.</p>
+                            <ul class="ai-feature-list">
+                                <li><i class="fas fa-check text-success"></i> OCR 기반 텍스트 추출</li>
+                                <li><i class="fas fa-check text-success"></i> 실시간 이미지 번역</li>
+                                <li><i class="fas fa-check text-success"></i> 마케팅 카피 자동 생성</li>
+                                <li><i class="fas fa-check text-success"></i> 상품 특징 자동 추출</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="ai-feature-card">
+                        <div class="ai-feature-header">
+                            <div class="ai-icon">🎯</div>
+                            <h4>AI SEO 최적화</h4>
+                        </div>
+                        <div class="ai-feature-content">
+                            <p>검색 알고리즘을 분석하여 쿠팡 검색 상위 노출을 위한 최적의 키워드와 제목을 생성합니다.</p>
+                            <ul class="ai-feature-list">
+                                <li><i class="fas fa-check text-success"></i> 키워드 경쟁력 분석</li>
+                                <li><i class="fas fa-check text-success"></i> 제목 최적화 (CTR 향상)</li>
+                                <li><i class="fas fa-check text-success"></i> 카테고리 매칭 자동화</li>
+                                <li><i class="fas fa-check text-success"></i> 검색 순위 예측</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                    <div class="ai-feature-card">
+                        <div class="ai-feature-header">
+                            <div class="ai-icon">📋</div>
+                            <h4>로켓그로스 판매장부</h4>
+                        </div>
+                        <div class="ai-feature-content">
+                            <p>일별/상품별 판매 데이터를 정산하여 정확한 수익성을 분석합니다.</p>
+                            <ul class="ai-feature-list">
+                                <li><i class="fas fa-check text-success"></i> 일별/상품별 매출 분석</li>
+                                <li><i class="fas fa-check text-success"></i> 쿠팡 수수료 자동 계산</li>
+                                <li><i class="fas fa-check text-success"></i> 매입원가 기반 수익 계산</li>
+                                <li><i class="fas fa-check text-success"></i> 광고비 연동 ROI 분석</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="ai-feature-card">
+                        <div class="ai-feature-header">
+                            <div class="ai-icon">🎨</div>
+                            <h4>나노바나나 AI 이미지 에디터</h4>
+                        </div>
+                        <div class="ai-feature-content">
+                            <p>AI를 활용하여 상품 이미지를 쉽고 빠르게 편집할 수 있습니다.</p>
+                            <ul class="ai-feature-list">
+                                <li><i class="fas fa-check text-success"></i> Gemini AI 기반 이미지 편집</li>
+                                <li><i class="fas fa-check text-success"></i> 자연어 명령으로 편집</li>
+                                <li><i class="fas fa-check text-success"></i> 다중 이미지 처리</li>
+                                <li><i class="fas fa-check text-success"></i> 사용자 정의 프리셋</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Analytics Section -->
+    <section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="mb-4 text-white" data-aos="fade-up">📊 빅데이터 분석 엔진</h2>
+                    <p class="lead text-white" data-aos="fade-up" data-aos-delay="100">
+                        실시간 데이터 수집과 AI 분석으로 시장을 선도하는 인사이트를 제공합니다
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">📈</div>
+                        <h5>실시간 키워드 추적</h5>
+                        <p>100,000+ 키워드의 검색량, 경쟁도, 트렌드를 실시간으로 모니터링</p>
+                        <div class="analytics-stats">
+                            <div class="stat">
+                                <span class="stat-number">100K+</span>
+                                <span class="stat-label">추적 키워드</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">실시간</span>
+                                <span class="stat-label">업데이트</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">🎯</div>
+                        <h5>경쟁사 분석</h5>
+                        <p>경쟁 상품의 가격, 순위, 매출 변동을 자동으로 추적하고 분석</p>
+                        <div class="analytics-stats">
+                            <div class="stat">
+                                <span class="stat-number">98.7%</span>
+                                <span class="stat-label">분석 정확도</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">24시간</span>
+                                <span class="stat-label">모니터링</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">🛒</div>
+                        <h5>로켓배송 통합관리</h5>
+                        <p>로켓배송 상품의 등록부터 판매현황까지 완전 통합 관리</p>
+                        <div class="analytics-stats">
+                            <div class="stat">
+                                <span class="stat-number">통합</span>
+                                <span class="stat-label">상품관리</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">실시간</span>
+                                <span class="stat-label">판매현황</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Rocket Growth Features -->
+    <section class="py-5 bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="text-white mb-4" data-aos="fade-up">🚀 로켓그로스 전용 관리 시스템</h2>
+                    <p class="lead text-white" data-aos="fade-up" data-aos-delay="100">
+                        로켓그로스 상품의 수집부터 판매 분석까지 완벽한 통합 솔루션
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="growth-feature-card">
+                        <div class="growth-icon">🗃️</div>
+                        <h5>상품관리</h5>
+                        <p>로켓그로스 상품DB를 자동 수집하고 구매정보를 체계적으로 관리</p>
+                        <div class="growth-features">
+                            <span class="growth-tag">DB 자동 수집</span>
+                            <span class="growth-tag">1688 링크 매핑</span>
+                            <span class="growth-tag">옵션 매칭</span>
+                            <span class="growth-tag">매입가 관리</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="growth-feature-card">
+                        <div class="growth-icon">📈</div>
+                        <h5>SCM관리</h5>
+                        <p>판매 데이터 기반 재고 관리와 구매 계획을 자동화</p>
+                        <div class="growth-features">
+                            <span class="growth-tag">판매수량 분석</span>
+                            <span class="growth-tag">재고 관리</span>
+                            <span class="growth-tag">D-day 알림</span>
+                            <span class="growth-tag">수익성 차트</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="growth-feature-card">
+                        <div class="growth-icon">📋</div>
+                        <h5>판매장부</h5>
+                        <p>일별/상품별 판매 데이터를 정산하여 정확한 수익성 분석</p>
+                        <div class="growth-features">
+                            <span class="growth-tag">매출 분석</span>
+                            <span class="growth-tag">수수료 계산</span>
+                            <span class="growth-tag">수익 계산</span>
+                            <span class="growth-tag">ROI 분석</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rocket Delivery Features -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center mb-5">
+                    <h2 class="mb-4" data-aos="fade-up">🛒 로켓배송 통합 관리</h2>
+                    <p class="lead" data-aos="fade-up" data-aos-delay="100">
+                        로켓배송 상품의 등록부터 판매현황까지 모든 과정을 한 곳에서
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="delivery-feature-card">
+                        <div class="delivery-header">
+                            <div class="delivery-icon">📦</div>
+                            <h5>상품관리</h5>
+                        </div>
+                        <div class="delivery-content">
+                            <p>로켓배송 상품의 등록부터 관리까지 체계적으로 처리</p>
+                            <div class="delivery-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">DB</span>
+                                    <span class="stat-label">업데이트</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">Excel</span>
+                                    <span class="stat-label">지원</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="delivery-feature-card">
+                        <div class="delivery-header">
+                            <div class="delivery-icon">📋</div>
+                            <h5>발주리스트</h5>
+                        </div>
+                        <div class="delivery-content">
+                            <p>발주 현황을 실시간으로 추적하고 체계적으로 관리</p>
+                            <div class="delivery-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">실시간</span>
+                                    <span class="stat-label">추적</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">자동</span>
+                                    <span class="stat-label">생성</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="delivery-feature-card">
+                        <div class="delivery-header">
+                            <div class="delivery-icon">📊</div>
+                            <h5>판매현황</h5>
+                        </div>
+                        <div class="delivery-content">
+                            <p>판매 데이터를 상세히 분석하고 성과를 측정</p>
+                            <div class="delivery-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">일별</span>
+                                    <span class="stat-label">분석</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">ROI</span>
+                                    <span class="stat-label">계산</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Image Editor Feature -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="ai-editor-showcase">
+                        <div class="feature-badge">🎨 AI EDITOR</div>
+                        <h2 class="feature-title">나노바나나 AI 이미지 에디터</h2>
+                        <p class="feature-subtitle">Gemini AI를 활용하여 상품 이미지를 쉽고 빠르게 편집</p>
+
+                        <div class="ai-editor-features">
+                            <div class="editor-feature">
+                                <div class="editor-icon">🧠</div>
+                                <div class="editor-content">
+                                    <h6>Gemini AI 기반 편집</h6>
+                                    <p>최신 AI 기술로 자동 이미지 편집</p>
+                                </div>
+                            </div>
+
+                            <div class="editor-feature">
+                                <div class="editor-icon">💬</div>
+                                <div class="editor-content">
+                                    <h6>자연어 명령 편집</h6>
+                                    <p>말로 설명하면 AI가 자동으로 편집</p>
+                                </div>
+                            </div>
+
+                            <div class="editor-feature">
+                                <div class="editor-icon">⚡</div>
+                                <div class="editor-content">
+                                    <h6>다중 이미지 처리</h6>
+                                    <p>여러 이미지를 한 번에 일괄 편집</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="ai-editor-demo">
+                        <div class="demo-container">
+                            <div class="demo-header">
+                                <h6>AI 이미지 편집 데모</h6>
+                                <span class="demo-status">처리중...</span>
+                            </div>
+                            <div class="demo-content">
+                                <div class="before-after">
+                                    <div class="image-placeholder before">
+                                        <span>편집 전</span>
+                                    </div>
+                                    <div class="arrow">→</div>
+                                    <div class="image-placeholder after">
+                                        <span>편집 후</span>
+                                    </div>
+                                </div>
+                                <div class="command-input">
+                                    <span class="command-text">"배경을 흰색으로 바꿔주세요"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 class="cta-title" data-aos="fade-up">지금 시작하세요</h2>
+                    <p class="cta-description" data-aos="fade-up" data-aos-delay="100">
+                        쿠팡 판매의 새로운 차원을 경험해보세요.<br>
+                        AI가 만드는 스마트한 비즈니스의 시작입니다.
+                    </p>
+                    <a href="https://www.couplus.co.kr" class="btn-cta" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-rocket me-2"></i>무료로 시작하기
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h4 class="mb-3">COUPLUS</h4>
+                    <p class="mb-4">쿠팡 셀러를 위한 올인원 비즈니스 솔루션</p>
+
+                    <!-- 사업자 정보 -->
+                    <div class="business-info mb-4">
+                        <h6 class="mb-3">사업자 정보</h6>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">상호명:</span>
+                                <span class="info-value">(주)루비데이터랩</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">대표자:</span>
+                                <span class="info-value">조효원</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">사업자등록번호:</span>
+                                <span class="info-value">733-81-02688</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">이메일:</span>
+                                <span class="info-value">rubydatalab@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                    <div class="social-links mb-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                    </div>
+
+                    <div class="footer-links mb-4">
+                        <a href="terms.html" class="footer-link">이용약관</a>
+                        <a href="privacy.html" class="footer-link">개인정보처리방침</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <hr class="footer-divider">
+                    <p class="copyright text-center mb-0">&copy; 2024 COUPLUS. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        function animateCounter(element, target, suffix = '') {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 30);
+        }
+
+        // Initialize counters when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hero section stats
+            setTimeout(() => {
+                const statNumbers = document.querySelectorAll('.stat-number');
+                if (statNumbers.length >= 2) {
+                    animateCounter(statNumbers[0], 50000, '+');
+                    animateCounter(statNumbers[1], 1200, '+');
+                    // Keep 24/7 as is
+                }
+            }, 1000);
+
+            // Feature stats
+            setTimeout(() => {
+                const featureStats = document.querySelectorAll('.feature-stat-number');
+                if (featureStats.length > 0) {
+                    animateCounter(featureStats[0], 95, '.2%');
+                    animateCounter(featureStats[1], 4, '분');
+                    animateCounter(featureStats[2], 89, '.4%');
+                    animateCounter(featureStats[3], 15, '%');
+                    animateCounter(featureStats[4], 100, 'K+');
+                    animateCounter(featureStats[5], 98, '.7%');
+                    animateCounter(featureStats[6], 50, 'K+');
+                    // Keep 24/7 as is
+                    if (featureStats[8]) animateCounter(featureStats[8], 1247, '');
+                    // Keep 실시간 as is
+                    if (featureStats[10]) animateCounter(featureStats[10], 17, '일');
+                    // Keep 전문 as is
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
